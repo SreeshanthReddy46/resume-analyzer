@@ -1,0 +1,554 @@
+/* Minimalist Black and White Design System */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0d0d0f;
+  --bg-secondary: #141416;
+  --bg-tertiary: #1c1c1e;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #666666;
+  --border-color: #262629;
+  --border-color-hover: #444444;
+  --accent-glow: rgba(255, 255, 255, 0.04);
+  
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Space Grotesk', Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-color-hover);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: 1px solid var(--text-primary);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--text-primary);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Text Inputs */
+input, textarea, select {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  border-radius: 0;
+  outline: none;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* Containers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Glassmorphism panel */
+.panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* Workspace Fluid Container */
+.workspace-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+/* A4 Print Layout for Live Preview */
+.a4-preview-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto; /* Allow horizontal scrolling if container is narrower than A4 page */
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  flex-shrink: 0; /* Prevent A4 page from shrinking in flex contexts */
+  background: #ffffff;
+  color: #111111;
+  padding: 20mm;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  box-sizing: border-box;
+  text-align: left;
+  position: relative;
+}
+
+/* Minimalist CV Layout Inside A4 Page */
+.a4-header {
+  border-bottom: 2px solid #111111;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+.a4-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24pt;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #111111;
+  margin-bottom: 5px;
+  line-height: 1.1;
+}
+.a4-title {
+  font-size: 12pt;
+  font-weight: bold;
+  color: #555555;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.a4-contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 9pt;
+  color: #444444;
+  font-family: var(--font-sans);
+}
+.a4-section {
+  margin-bottom: 15px;
+}
+.a4-section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+  color: #111111;
+}
+.a4-summary {
+  font-size: 10pt;
+  color: #333333;
+  margin-bottom: 10px;
+}
+.a4-job {
+  margin-bottom: 10px;
+}
+.a4-job-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 10.5pt;
+  margin-bottom: 2px;
+}
+.a4-job-sub {
+  display: flex;
+  justify-content: space-between;
+  font-style: italic;
+  font-size: 9.5pt;
+  color: #555555;
+  margin-bottom: 4px;
+}
+.a4-job-bullets {
+  padding-left: 15px;
+  font-size: 9.5pt;
+  color: #333333;
+}
+.a4-skills-list {
+  font-size: 9.5pt;
+  color: #333333;
+}
+.a4-project {
+  margin-bottom: 8px;
+}
+
+/* Printing logic */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .a4-page, .a4-page * {
+    visibility: visible;
+  }
+  .a4-page {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    height: 297mm;
+    box-shadow: none;
+    padding: 20mm;
+    margin: 0;
+  }
+}
+
+/* Grid & Dashboard layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 2.5rem;
+  height: calc(100vh - 120px);
+  margin-top: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow-y: visible;
+  }
+}
+
+/* Scanning scanline animations */
+.scanner-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), transparent);
+  box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.5);
+  animation: scan 3s infinite linear;
+  z-index: 10;
+}
+
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+.scan-laser {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff, 0 0 16px #ffffff;
+  animation: scan-laser-anim 2s infinite ease-in-out;
+  z-index: 10;
+}
+
+@keyframes scan-laser-anim {
+  0% { top: 0%; opacity: 0.4; }
+  50% { top: 100%; opacity: 1; }
+  100% { top: 0%; opacity: 0.4; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.pulse-slow {
+  animation: pulse-slow-anim 3s infinite ease-in-out;
+}
+
+@keyframes pulse-slow-anim {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.03); opacity: 1; }
+}
+
+/* Template layouts styles inside A4 page */
+
+/* Traditional Layout Style */
+.a4-page.layout-traditional {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+.a4-page.layout-traditional .a4-header {
+  text-align: center;
+  border-bottom: 1.5px solid #111111;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+.a4-page.layout-traditional .a4-name {
+  font-family: Georgia, serif;
+  font-size: 26pt;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  margin-bottom: 4px;
+}
+.a4-page.layout-traditional .a4-title {
+  font-family: Georgia, serif;
+  font-size: 11pt;
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  color: #444444;
+}
+.a4-page.layout-traditional .a4-contact-grid {
+  justify-content: center;
+  gap: 12px;
+  font-size: 8.5pt;
+}
+.a4-page.layout-traditional .a4-section-title {
+  font-family: Georgia, serif;
+  font-size: 11.5pt;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  border-bottom: 1px solid #222222;
+  margin-bottom: 10px;
+  padding-bottom: 2px;
+}
+.a4-page.layout-traditional .a4-job-header {
+  font-size: 10.5pt;
+}
+
+/* Sidebar Layout Style */
+.a4-page.layout-sidebar {
+  font-family: var(--font-sans);
+  font-size: 10pt;
+  line-height: 1.4;
+  padding: 15mm;
+}
+.a4-page.layout-sidebar .a4-header {
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+.a4-page.layout-sidebar .a4-name {
+  font-family: var(--font-mono);
+  font-size: 22pt;
+  letter-spacing: -0.5px;
+}
+.a4-page.layout-sidebar .a4-title {
+  font-size: 11pt;
+  color: #666666;
+}
+.a4-page.layout-sidebar .a4-contact-grid {
+  gap: 10px;
+}
+.a4-page.layout-sidebar .a4-sidebar-layout {
+  display: grid;
+  grid-template-columns: 2.2fr 4.8fr;
+  gap: 20px;
+}
+.a4-page.layout-sidebar .a4-sidebar-left {
+  border-right: 1px solid #ececec;
+  padding-right: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.a4-page.layout-sidebar .a4-sidebar-right {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.a4-page.layout-sidebar .a4-section-title {
+  font-size: 10pt;
+  border-bottom: 1px solid #111111;
+  padding-bottom: 2px;
+  margin-bottom: 6px;
+}
+
+/* Templates Selection Page styling */
+.templates-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.template-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  text-align: left;
+}
+.template-card:hover {
+  border-color: var(--text-primary);
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.05);
+}
+.template-card-preview-mini {
+  background-color: #ffffff;
+  color: #111111;
+  border: 1px solid #cccccc;
+  height: 280px;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  overflow: hidden;
+  font-size: 5pt;
+  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  position: relative;
+  user-select: none;
+}
+.template-card-preview-mini * {
+  pointer-events: none;
+}
+.mini-title-line {
+  border-bottom: 1px solid #111111;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.mini-sec-title {
+  font-weight: bold;
+  border-bottom: 0.5px solid #dddddd;
+  margin-bottom: 4px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.mini-grid-cols {
+  display: grid;
+  grid-template-columns: 2fr 5fr;
+  gap: 6px;
+  height: 100%;
+}
+.mini-grid-col-left {
+  border-right: 0.5px solid #eeeeee;
+  padding-right: 4px;
+}
+.mini-circle-badge {
+  background: #f0f0f0;
+  padding: 1px 3px;
+  border-radius: 2px;
+  display: inline-block;
+  margin: 1px;
+}
+
+/* Form Selector for Layout inside Console */
+.layout-switcher {
+  display: flex;
+  gap: 0.5rem;
+  background-color: #060606;
+  border: 1px solid #222;
+  padding: 0.3rem;
+  margin-bottom: 1rem;
+}
+.layout-switcher-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.layout-switcher-btn.active {
+  background-color: #ffffff;
+  color: #000000;
+  font-weight: bold;
+}
+

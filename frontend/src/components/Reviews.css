@@ -1,0 +1,120 @@
+.reviews-section {
+  padding: 6rem 0;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  overflow: hidden;
+  position: relative;
+}
+
+.reviews-marquee {
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  position: relative;
+  padding: 1rem 0;
+}
+
+/* Gradient overlays for smooth fading edges */
+.reviews-marquee::before,
+.reviews-marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 15%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reviews-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-primary) 0%, transparent 100%);
+}
+
+.reviews-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg-primary) 0%, transparent 100%);
+}
+
+.reviews-track {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+  /* Start offset at -50% and move to 0 for left-to-right flow */
+  animation: loop-scroll-right 35s linear infinite;
+}
+
+@keyframes loop-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+/* Pause scroll on hover for readability */
+.reviews-marquee:hover .reviews-track {
+  animation-play-state: paused;
+}
+
+.review-card {
+  width: 380px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: 0px; /* Minimalist sharp edges */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.3s;
+}
+
+.review-card:hover {
+  border-color: #ffffff;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.reviewer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: left;
+}
+
+.reviewer-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.reviewer-role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.reviewer-rating {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.review-content {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  text-align: left;
+  margin: 0;
+  font-style: italic;
+}

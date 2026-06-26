@@ -1,0 +1,38 @@
+.card-swap-container {
+  position: relative;
+  margin: 0 auto;
+  perspective: 900px;
+  overflow: visible;
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 0px; /* Minimalist sharp edges */
+  border: 1px solid #222222;
+  background: var(--bg-secondary);
+  color: #ffffff;
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s;
+}
+
+.card:hover {
+  border-color: #555555;
+}
+
+@media (max-width: 768px) {
+  .card-swap-container {
+    transform: scale(0.85);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-swap-container {
+    transform: scale(0.7);
+  }
+}

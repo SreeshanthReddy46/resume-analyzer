@@ -1,0 +1,101 @@
+.scroll-stack-scroller {
+  position: relative;
+  width: 100%;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: scroll-position;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.scroll-stack-scroller.use-internal {
+  height: 550px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.scroll-stack-scroller.use-window {
+  height: auto;
+  overflow: visible;
+}
+
+/* Custom Scrollbar for Scroller */
+.scroll-stack-scroller::-webkit-scrollbar {
+  width: 4px;
+}
+.scroll-stack-scroller::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+.scroll-stack-scroller::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+
+.scroll-stack-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.scroll-stack-scroller.use-internal .scroll-stack-inner {
+  padding: 10vh 2rem 15vh;
+}
+
+.scroll-stack-scroller.use-window .scroll-stack-inner {
+  padding: 10vh 2rem 40rem;
+}
+
+.scroll-stack-card-wrapper {
+  position: relative;
+}
+
+.scroll-stack-card {
+  transform-origin: top center;
+  will-change: transform, filter;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  height: 24rem;
+  width: 100%;
+  margin: 20px 0;
+  padding: 3.5rem;
+  border-radius: 0px; /* Minimalist sharp edges */
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  box-sizing: border-box;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.scroll-stack-card h2 {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scroll-stack-card p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.scroll-stack-end {
+  width: 100%;
+  height: 1px;
+}

@@ -1,0 +1,10 @@
+.scrambled-text-block {
+  max-width: 800px;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+}
+
+.scramble-char {
+  will-change: transform;
+  display: inline-block;
+}
